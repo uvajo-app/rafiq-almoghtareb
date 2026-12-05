@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رفيق المغترب | سندك في الغربة</title>
+<meta name="description" content="رفيق المغترب: تطبيق يتابع مصروفك وأقساطك وجمعياتك وأكلك الأسبوعي. حمّله مجانًا لأندرويد.">
+<meta name="theme-color" content="#1F2A6C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F2A6C;--navy2:#141C4D;--sand:#F6F3EC;--ink:#1B2150;--mint:#5ED4B0;--gold:#F4B740;--muted:#6B7094}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,"Noto Sans Arabic",system-ui,sans-serif;background:var(--sand);color:var(--ink);line-height:1.7;overflow-x:hidden}
+.hero{background:radial-gradient(120% 80% at 50% 0%,#2C3A8E 0%,var(--navy) 45%,var(--navy2) 100%);color:#fff;text-align:center;padding:56px 22px 90px;position:relative}
+.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:48px;background:var(--sand);border-radius:48px 48px 0 0}
+.gauge{width:min(64vw,230px);margin:0 auto 6px;display:block}
+.arc{stroke-dasharray:300;stroke-dashoffset:300;animation:sweep 1.6s .2s cubic-bezier(.3,.7,.2,1) forwards}
+.needle{transform-origin:100px 100px;transform:rotate(-80deg);animation:nd 1.6s .2s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes sweep{to{stroke-dashoffset:0}}
+@keyframes nd{to{transform:rotate(55deg)}}
+h1{font-size:clamp(40px,12vw,64px);font-weight:900;letter-spacing:0;line-height:1.2}
+h1 span{color:var(--mint)}
+.tag{font-size:19px;font-weight:400;opacity:.85;margin-top:6px}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:#fff;color:var(--navy);font-weight:800;font-size:19px;padding:15px 30px;border-radius:999px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .15s}
+.cta:active{transform:scale(.96)}
+.cta svg{width:22px;height:22px}
+.meta{font-size:13px;opacity:.7;margin-top:14px}
+.phone{width:min(66vw,250px);margin:46px auto -150px;position:relative;z-index:2;background:#0d1237;border-radius:36px;padding:10px;box-shadow:0 30px 60px rgba(8,12,45,.55)}
+.screen{background:var(--sand);border-radius:28px;padding:22px 16px 18px;color:var(--ink);text-align:center;min-height:330px}
+.screen small{color:var(--muted);font-size:12px}
+.ring{width:130px;height:130px;margin:10px auto 6px;border-radius:50%;background:conic-gradient(var(--navy) 0 62%,#E3E5F2 0);display:grid;place-items:center}
+.ring b{width:100px;height:100px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:22px;font-weight:900}
+.ring b i{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--muted);line-height:1}
+.pill{display:flex;justify-content:space-between;background:#fff;border-radius:14px;padding:9px 12px;margin-top:9px;font-size:13px;font-weight:600;box-shadow:0 2px 8px rgba(31,42,108,.08)}
+.pill em{font-style:normal;color:var(--navy);font-weight:800}
+main{max-width:980px;margin:0 auto;padding:170px 20px 40px}
+h2{font-size:28px;font-weight:900;text-align:center;margin-bottom:26px}
+.grid{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+.card{background:#fff;border-radius:22px;padding:20px 16px;box-shadow:0 6px 20px rgba(31,42,108,.07);transition:transform .2s}
+.card:hover{transform:translateY(-4px)}
+.ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:24px;margin-bottom:10px;background:#E9ECFA}
+.card h3{font-size:17px;font-weight:800}
+.card p{font-size:14px;color:var(--muted);line-height:1.6}
+.steps{margin-top:54px;background:var(--navy);color:#fff;border-radius:28px;padding:34px 22px}
+.steps h2{color:#fff}
+.st{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.st i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--mint);color:var(--navy);font-style:normal;font-weight:900;display:grid;place-items:center}
+.st p{opacity:.92}
+.note{font-size:13px;opacity:.7;margin-top:6px;text-align:center}
+.bottom{text-align:center;padding:50px 20px 40px}
+.bottom .cta{background:var(--navy);color:#fff;box-shadow:0 10px 26px rgba(31,42,108,.3)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr)}.hero{padding-top:80px}}
+@media(prefers-reduced-motion:reduce){.arc,.needle{animation:none;stroke-dashoffset:0}.needle{transform:rotate(55deg)}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg class="gauge" viewBox="0 0 200 130" aria-hidden="true">
+    <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="12" stroke-linecap="round"/>
+    <path class="arc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="#5ED4B0" stroke-width="12" stroke-linecap="round" pathLength="300"/>
+    <g class="needle"><line x1="100" y1="100" x2="100" y2="36" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g>
+    <circle cx="100" cy="100" r="9" fill="#fff"/>
+    <path d="M78 118 Q100 134 122 118" fill="none" stroke="#F4B740" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <h1>رفيق <span>المغترب</span></h1>
+  <p class="tag">سندك في الغربة</p>
+  <a class="cta" id="dl" href="https://github.com/uvajo-app/rafiq-almoghtareb/releases/latest/download/rafiq-almoghtareb.apk">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
+    حمّل التطبيق لأندرويد
+  </a>
+  <p class="meta">مجاني · الإصدار 1.11 · ملف APK</p>
+  <div class="phone"><div class="screen">
+    <small>مصروف النهارده</small>
+    <div class="ring"><b><span>٣٤٠<i>ريال</i></span></b></div>
+    <small>باقي لآخر الشهر</small>
+    <div class="pill"><span>القسط الجاي</span><em>٤٥٠</em></div>
+    <div class="pill"><span>الجمعية</span><em>٥٠٠</em></div>
+    <div class="pill"><span>الأكل</span><em>٣ وجبات</em></div>
+  </div></div>
+</header>
+<main>
+  <h2>كل حاجة في مكان واحد</h2>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1F2A6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></div><h3>مصروفك اليومي</h3><p>سجّل مصروفك في ثواني وشوف باقي كام لآخر الشهر.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1F2A6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div><h3>أقساط وجمعيات</h3><p>مواعيدك الجاية قدامك، ومعاك تفاصيل كل قسط وجمعية.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1F2A6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8M4 3v5a3 3 0 006 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/></svg></div><h3>أكل الأسبوع</h3><p>جدول وجبات مقترح، أو اعمل جدولك بنفسك.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#1F2A6C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg></div><h3>صوّر الفاتورة</h3><p>صوّر الإيصال واحفظه مع مصروفك.</p></div>
+  </div>
+  <section class="steps">
+    <h2>التحميل في ٣ خطوات</h2>
+    <div class="st"><i>١</i><p>اضغط زر التحميل وانزّل الملف على موبايلك.</p></div>
+    <div class="st"><i>٢</i><p>افتح الملف، ولو طلب منك الإذن اسمح بالتثبيت من المتصفح.</p></div>
+    <div class="st"><i>٣</i><p>اضغط تثبيت وافتح رفيق المغترب.</p></div>
+    <p class="note">لأجهزة أندرويد فقط</p>
+  </section>
+  <div class="bottom">
+    <a class="cta" href="https://github.com/uvajo-app/rafiq-almoghtareb/releases/latest/download/rafiq-almoghtareb.apk">حمّل رفيق المغترب</a>
+  </div>
+</main>
+<footer>رفيق المغترب · سندك في الغربة</footer>
+</body>
+</html>
